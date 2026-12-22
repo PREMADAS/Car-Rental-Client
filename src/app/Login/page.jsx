@@ -50,16 +50,12 @@ const LoginForm = () => {
 
         setIsSubmitting(true);
         try {
-           const data = await login(email, password);
+      const data = await login(email, password);
 
 toast.success("Login Successful");
 
-const role = data.user.role;
-
-if (role === "owner") {
-    router.push("/owner-dashboard");
-} else if (role === "admin") {
-    router.push("/admin-dashboard");
+if (data.user.role === "owner") {
+    router.push("/private/Owner-Dashboard");
 } else {
     router.push("/");
 }
@@ -146,16 +142,12 @@ if (role === "owner") {
                             locale="en"
                             onSuccess={async (credentialResponse) => {
                                 try {
-                                   const data = await googleLogin(credentialResponse.credential);
+    const data = await login(email, password);
 
 toast.success("Login Successful");
 
-const role = data.user.role;
-
-if (role === "owner") {
-    router.push("/owner-dashboard");
-} else if (role === "admin") {
-    router.push("/admin-dashboard");
+if (data.user.role === "owner") {
+    router.push("/private/Owner-Dashboard");
 } else {
     router.push("/");
 }
