@@ -50,9 +50,19 @@ const LoginForm = () => {
 
         setIsSubmitting(true);
         try {
-            await login(email, password);
-            toast.success("Login Successful");
-            router.push(redirectPath);
+           const data = await login(email, password);
+
+toast.success("Login Successful");
+
+const role = data.user.role;
+
+if (role === "owner") {
+    router.push("/owner-dashboard");
+} else if (role === "admin") {
+    router.push("/admin-dashboard");
+} else {
+    router.push("/");
+}
         } catch (error) {
             toast.error(error.message || "Login failed");
         } finally {
@@ -136,9 +146,19 @@ const LoginForm = () => {
                             locale="en"
                             onSuccess={async (credentialResponse) => {
                                 try {
-                                    await googleLogin(credentialResponse.credential);
-                                    toast.success("Login Successful");
-                                    router.push(redirectPath);
+                                   const data = await googleLogin(credentialResponse.credential);
+
+toast.success("Login Successful");
+
+const role = data.user.role;
+
+if (role === "owner") {
+    router.push("/owner-dashboard");
+} else if (role === "admin") {
+    router.push("/admin-dashboard");
+} else {
+    router.push("/");
+}
                                 } catch (error) {
                                     toast.error(error.message || "Google login failed");
                                 }
