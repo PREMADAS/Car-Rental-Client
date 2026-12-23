@@ -35,36 +35,39 @@ const LoginForm = () => {
     };
 
     const onSubmit = async (e) => {
-        e.preventDefault();
+    e.preventDefault();
 
-        const formData = new FormData(e.currentTarget);
-        const email = formData.get("email")?.toString() || "";
-        const password = formData.get("password")?.toString() || "";
+    const formData = new FormData(e.currentTarget);
+    const email = formData.get("email")?.toString() || "";
+    const password = formData.get("password")?.toString() || "";
 
-        // Client-side Validation Check
-        const err = validateEmail(email);
-        if (err) {
-            setEmailError(err);
-            return;
+    const err = validateEmail(email);
+    if (err) {
+        setEmailError(err);
+        return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+        const data = await login(email, password);
+
+        toast.success("Login Successful");
+
+        if (data.user.role === "admin") {
+            router.push("/private/Admin-Dashboard");
+        } else if (data.user.role === "owner") {
+            router.push("/private/Owner-Dashboard");
+        } else {
+            router.push(redirectPath);
         }
 
-        setIsSubmitting(true);
-        try {
-      const data = await login(email, password);
-
-toast.success("Login Successful");
-
-if (data.user.role === "owner") {
-    router.push("/private/Owner-Dashboard");
-} else {
-    router.push("/");
-}
-        } catch (error) {
-            toast.error(error.message || "Login failed");
-        } finally {
-            setIsSubmitting(false);
-        }
-    };
+    } catch (error) {
+        toast.error(error.message || "Login failed");
+    } finally {
+        setIsSubmitting(false);
+    }
+};
 
     return (
         <div className="relative min-h-screen bg-sky-50 px-4">
@@ -141,20 +144,23 @@ if (data.user.role === "owner") {
                         <GoogleLogin
                             locale="en"
                             onSuccess={async (credentialResponse) => {
-                                try {
-    const data = await login(email, password);
+    try {
+        const data = await googleLogin(credentialResponse.credential);
 
-toast.success("Login Successful");
+        toast.success("Login Successful");
 
-if (data.user.role === "owner") {
-    router.push("/private/Owner-Dashboard");
-} else {
-    router.push("/");
-}
-                                } catch (error) {
-                                    toast.error(error.message || "Google login failed");
-                                }
-                            }}
+        if (data.user.role === "admin") {
+            router.push("/private/Admin-Dashboard");
+        } else if (data.user.role === "owner") {
+            router.push("/private/Owner-Dashboard");
+        } else {
+            router.push("/");
+        }
+
+    } catch (error) {
+        toast.error(error.message || "Google login failed");
+    }
+}}
                             onError={() => {
                                 toast.error("Google login failed");
                             }}

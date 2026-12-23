@@ -38,31 +38,37 @@ export default function AuthProvider({ children }) {
         getCurrentUser();
     }, [getCurrentUser]);
 
-    const login = async (email, password) => {
-        setLoading(true);
-        try {
-            const res = await fetch("http://localhost:5000/login", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "include",
-                body: JSON.stringify({ email, password }),
-            });
+   const login = async (email, password) => {
+    setLoading(true);
 
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.message);
+    try {
+        const res = await fetch("http://localhost:5000/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ email, password }),
+        });
 
-            // Fetch user profile immediately to sync session cookie & user state
-            await getCurrentUser();
-            return data;
-        } finally {
-            setLoading(false);
-        }
-    };
+        const data = await res.json();
+
+        if (!res.ok) throw new Error(data.message);
+
+        const currentUser = await getCurrentUser();
+
+        return {
+            ...data,
+            user: currentUser,
+        };
+
+    } finally {
+        setLoading(false);
+    }
+};
 
     const register = async (userData) => {
         setLoading(true);
         try {
-            const res = await fetch(`/api/register`, {
+            const res = await fetch(`http://localhost:5000/register`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(userData),
@@ -77,31 +83,36 @@ export default function AuthProvider({ children }) {
         }
     };
 
-    const googleLogin = async (credential) => {
-        setLoading(true);
-        try {
-            const res = await fetch(`/api/google-login`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                credentials: "include",
-                body: JSON.stringify({ credential }),
-            });
+   const googleLogin = async (credential) => {
+    setLoading(true);
 
-            const data = await res.json();
-            if (!res.ok) throw new Error(data.message);
+    try {
+        const res = await fetch("http://localhost:5000/google-login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ credential }),
+        });
 
-            // Fetch user profile immediately to sync session cookie & user state
-            await getCurrentUser();
-            return data;
-        } finally {
-            setLoading(false);
-        }
-    };
+        const data = await res.json();
 
+        if (!res.ok) throw new Error(data.message);
+
+        const currentUser = await getCurrentUser();
+
+        return {
+            ...data,
+            user: currentUser,
+        };
+
+    } finally {
+        setLoading(false);
+    }
+};
     const logout = async () => {
         setLoading(true);
         try {
-            const res = await fetch(`/api/logout`, {
+            const res = await fetch(`http://localhost:5000/logout`, {
                 method: "POST",
                 credentials: "include",
             });
