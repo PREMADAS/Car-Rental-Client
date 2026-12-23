@@ -7,19 +7,20 @@ const AvailableCarPage = () => {
     const [cars, setCars] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        fetch(`/api/cars`)
-            .then(res => res.json())
-            .then(data => {
-                setCars(data);
-                setLoading(false);
-            })
-            .catch(error => {
-                console.error("Error fetching cars:", error);
-                setLoading(false);
-            });
-    }, []);
+   useEffect(() => {
+    fetch("http://localhost:5000/cars")
+        .then(res => res.json())
+        .then(data => {
+            console.log("Cars Data:", data);
 
+            setCars(Array.isArray(data) ? data : []);
+            setLoading(false);
+        })
+        .catch(error => {
+            console.error("Error fetching cars:", error);
+            setLoading(false);
+        });
+}, []);
     if (loading) {
         return (
             <div className="min-h-[60vh] flex items-center justify-center bg-gradient-to-b from-sky-50 to-blue-100">
