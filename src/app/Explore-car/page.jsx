@@ -38,7 +38,7 @@ export default function ExploreCarPage() {
         setLoading(true);
 
 
-        fetch(`/api/explore?${params.toString()}`)
+        fetch(`http://localhost:5000/explore?${params.toString()}`)
             .then(res => res.json())
             .then(data => {
                 setCars(data);

@@ -29,7 +29,7 @@ export default function MyAddedCarsPage() {
         }
 
         setLoading(true);
-        fetch(`/api/my-added-cars?email=${user.email}`, {
+        fetch(`http://localhost:5000/my-added-cars?email=${user.email}`, {
             credentials: "include",
         })
             .then(async (res) => {

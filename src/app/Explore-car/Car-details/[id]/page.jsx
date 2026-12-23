@@ -75,7 +75,7 @@ export default function CarDetailsPage() {
         };
 
         try {
-            const res = await fetch(`/api/bookings`, {
+            const res = await fetch(`http://localhost:5000/bookings`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",
@@ -108,7 +108,7 @@ export default function CarDetailsPage() {
         setLoading(true);
         setError(null);
 
-        fetch(`/api/explore/${id}`)
+        fetch(`http://localhost:5000/explore/${id}`)
             .then(async (res) => {
                 if (!res.ok) {
                     throw new Error(`Server returned ${res.status}`);

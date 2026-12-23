@@ -11,9 +11,10 @@ export default function AuthProvider({ children }) {
     // Current user fetch logic wrapped in useCallback for reusability
     const getCurrentUser = useCallback(async () => {
         try {
-            const res = await fetch(`/api/me`, {
+            const res = await fetch("http://localhost:5000/me", {
                 method: "GET",
                 credentials: "include",
+                 cache: "no-store",
             });
 
             if (!res.ok) {
@@ -40,7 +41,7 @@ export default function AuthProvider({ children }) {
     const login = async (email, password) => {
         setLoading(true);
         try {
-            const res = await fetch(`/api/login`, {
+            const res = await fetch("http://localhost:5000/login", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",

@@ -50,6 +50,7 @@ export default function Navbar() {
         { name: "Explore Cars", href: "/Explore-car" },
         { name: "Add Car", href: "/private/Add-car" },
         { name: "My Bookings", href: "/private/My-bookings" },
+        
     ];
 
     const mobileVisibleLinks = navLinks.slice(0, 2);
@@ -157,6 +158,16 @@ export default function Navbar() {
                                         >
                                             My Added Cars
                                         </Link>
+
+                                        {user.role === "owner" && (
+    <Link
+        href="/private/Owner-Dashboard"
+        onClick={() => setDropdownOpen(false)}
+        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+    >
+        Owner Dashboard
+    </Link>
+)}
                                         <hr className="my-1 border-gray-100" />
                                         <button
                                             onClick={handleLogout}
@@ -230,6 +241,15 @@ export default function Navbar() {
                                 >
                                     My Added Cars
                                 </Link>
+                                {user.role === "owner" && (
+    <Link
+        href="/private/Owner-Dashboard"
+        onClick={() => setDropdownOpen(false)}
+        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+    >
+        Owner Dashboard
+    </Link>
+)}
                             </li>
                             <li>
                                 <button

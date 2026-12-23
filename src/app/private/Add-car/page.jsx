@@ -7,55 +7,68 @@ const AddCarPage = () => {
     const router = useRouter();
     const [submitting, setSubmitting] = useState(false);
 
-    const onSubmit = async (e) => {
-        e.preventDefault();
-        const form = e.currentTarget;
-        const formData = new FormData(form);
-        const data = {};
+   
+const onSubmit = async (e) => {
+    e.preventDefault();
 
-        formData.forEach((value, key) => {
-            data[key] = value;
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const data = {};
+
+    formData.forEach((value, key) => {
+        data[key] = value;
+    });
+
+    data.pricePerDay = Number(data.pricePerDay);
+    data.seatCapacity = Number(data.seatCapacity);
+
+    setSubmitting(true);
+
+    try {
+        const res = await fetch("http://localhost:5000/new", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            credentials: "include",
+            body: JSON.stringify(data),
         });
-        data.pricePerDay = Number(data.pricePerDay);
-        data.seatCapacity = Number(data.seatCapacity);
 
-        setSubmitting(true);
-        try {
-            const res = await fetch(`/api/new`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                credentials: "include",
-                body: JSON.stringify(data),
-            });
+        const result = await res.json();
 
-            if (res.status === 401) {
-                toast.error("Please login first");
-                router.push("/Login?redirect=/private/Add-car");
-                return;
-            }
+        console.log("Backend response:", result);
 
-            if (!res.ok) {
-                throw new Error("Failed to add car");
-            }
-
-            const result = await res.json();
-
-            if (result.insertedId) {
-                toast.success("Car added successfully!");
-                form.reset();
-                router.push("/my-added-cars");
-            } else {
-                toast.error("Something went wrong");
-            }
-        } catch (error) {
-            console.error(error);
-            toast.error("Failed to add car");
-        } finally {
-            setSubmitting(false);
+        if (res.status === 401) {
+            toast.error("Please login first");
+            router.push("/Login?redirect=/private/Add-car");
+            return;
         }
-    };
+
+        if (res.status === 403) {
+            toast.error(result.message || "Owner access only");
+            return;
+        }
+
+        if (!res.ok) {
+            throw new Error(result.message || "Failed to add car");
+        }
+
+      if (result.insertedId) {
+    toast.success("Car added successfully!");
+    form.reset();
+    router.push("/private/Owner-Dashboard");
+} else {
+            toast.error(result.message || "Something went wrong");
+        }
+
+    } catch (error) {
+        console.error("Add Car Error:", error);
+        toast.error(error.message || "Failed to add car");
+    } finally {
+        setSubmitting(false);
+    }
+};
+
     return (
         <section className="min-h-screen bg-gradient-to-b from-sky-50 via-blue-50 to-blue-100 py-16 px-6">
             <div className="mx-auto max-w-3xl mt-13">
