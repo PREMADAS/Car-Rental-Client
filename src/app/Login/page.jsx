@@ -54,11 +54,18 @@ const LoginForm = () => {
 
         toast.success("Login Successful");
 
-        if (data.user.role === "admin") {
+        if (data.user.role === "admin") 
+            {
             router.push("/private/Admin-Dashboard");
-        } else if (data.user.role === "owner") {
+            } 
+        else if (data.user.role === "owner") 
+            {
             router.push("/private/Owner-Dashboard");
-        } else {
+            }
+            else if (data.user.role === "user"){
+                router.push("/private/User-Dashboard");
+            }
+         else {
             router.push(redirectPath);
         }
 
@@ -153,9 +160,11 @@ const LoginForm = () => {
             router.push("/private/Admin-Dashboard");
         } else if (data.user.role === "owner") {
             router.push("/private/Owner-Dashboard");
-        } else {
-            router.push("/");
-        }
+       } else if (data.user.role === "user") {
+    router.push("/private/User-Dashboard");
+} else {
+    router.push(redirectPath);
+}
 
     } catch (error) {
         toast.error(error.message || "Google login failed");

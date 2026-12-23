@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -21,16 +22,55 @@ export default function Navbar() {
         const handleScroll = () => {
             setScrolled(window.scrollY > 50);
         };
+
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
+
+    const role = user?.role;
+
+    // Common navigation links
+    const navLinks = [
+        { name: "Home", href: "/" },
+        { name: "Explore Cars", href: "/Explore-car" },
+    ];
+
+    // Role based dashboard links
+    const dashboardLinks = [];
+
+    if (role === "user") {
+        dashboardLinks.push({
+            name: "My Bookings",
+            href: "/private/User-Dashboard",
+        });
+    }
+
+    if (role === "owner") {
+        dashboardLinks.push(
+            { name: "Add Car", href: "/private/Add-car" },
+            { name: "My Added Cars", href: "/private/My-added-car" },
+            { name: "Owner Dashboard", href: "/private/Owner-Dashboard" }
+        );
+    }
+
+    if (role === "admin") {
+        dashboardLinks.push({
+            name: "Admin Dashboard",
+            href: "/private/Admin-Dashboard",
+        });
+    }
+
+    const allLinks = [...navLinks, ...dashboardLinks];
 
     const handleNavClick = (e, href) => {
         if (href.startsWith("/private") && !user) {
             e.preventDefault();
             toast.warning("Please login to access this page");
-            router.push(`/Login?redirect=${href}`);
+            router.push(`/Login?redirect=${encodeURIComponent(href)}`);
         }
+
+        setMenuOpen(false);
+        setDropdownOpen(false);
     };
 
     const handleLogout = async () => {
@@ -45,16 +85,8 @@ export default function Navbar() {
         }
     };
 
-    const navLinks = [
-        { name: "Home", href: "/" },
-        { name: "Explore Cars", href: "/Explore-car" },
-        { name: "Add Car", href: "/private/Add-car" },
-        { name: "My Bookings", href: "/private/My-bookings" },
-        
-    ];
-
-    const mobileVisibleLinks = navLinks.slice(0, 2);
-    const mobileHiddenLinks = navLinks.slice(2);
+    const mobileVisibleLinks = navLinks;
+    const mobileHiddenLinks = dashboardLinks;
 
     const navBackground = isHomePage
         ? scrolled
@@ -71,10 +103,10 @@ export default function Navbar() {
                     Drive<span className="text-emerald-400">Fleet</span>
                 </Link>
 
-                {/* Desktop Navigation Links */}
+                {/* Desktop Navigation */}
                 <div className="hidden items-center gap-8 lg:flex">
                     <ul className="flex gap-6 text-sm text-white lg:gap-8 lg:text-base">
-                        {navLinks.map((link) => (
+                        {allLinks.map((link) => (
                             <li key={link.href}>
                                 <Link
                                     href={link.href}
@@ -92,16 +124,13 @@ export default function Navbar() {
                     </ul>
                 </div>
 
-                {/* Mobile Top Header Visible Links */}
+                {/* Mobile Top Links */}
                 <ul className="flex items-center gap-5 text-sm text-white lg:hidden">
                     {mobileVisibleLinks.map((link) => (
                         <li key={link.href}>
                             <Link
                                 href={link.href}
-                                onClick={(e) => {
-                                    handleNavClick(e, link.href);
-                                    setMenuOpen(false);
-                                }}
+                                onClick={(e) => handleNavClick(e, link.href)}
                                 className={
                                     pathname === link.href
                                         ? "text-emerald-400 font-semibold"
@@ -114,7 +143,7 @@ export default function Navbar() {
                     ))}
                 </ul>
 
-                {/* Desktop User Avatar / Auth Buttons */}
+                {/* Desktop User Avatar */}
                 <div className="hidden items-center gap-3 lg:flex">
                     {user ? (
                         <div className="relative">
@@ -136,39 +165,22 @@ export default function Navbar() {
                                         className="fixed inset-0 z-40"
                                         onClick={() => setDropdownOpen(false)}
                                     />
-                                    <div className="absolute right-0 top-full mt-2 w-48 rounded-xl bg-white shadow-lg border border-gray-100 py-2 z-50">
-                                        <Link
-                                            href="/private/Add-car"
-                                            onClick={() => setDropdownOpen(false)}
-                                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
-                                        >
-                                            Add Car
-                                        </Link>
-                                        <Link
-                                            href="/private/My-bookings"
-                                            onClick={() => setDropdownOpen(false)}
-                                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
-                                        >
-                                            My Bookings
-                                        </Link>
-                                        <Link
-                                            href="/private/My-added-car"
-                                            onClick={() => setDropdownOpen(false)}
-                                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
-                                        >
-                                            My Added Cars
-                                        </Link>
 
-                                        {user.role === "owner" && (
-    <Link
-        href="/private/Owner-Dashboard"
-        onClick={() => setDropdownOpen(false)}
-        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
-    >
-        Owner Dashboard
-    </Link>
-)}
+                                    <div className="absolute right-0 top-full mt-2 w-52 rounded-xl bg-white shadow-lg border border-gray-100 py-2 z-50">
+
+                                        {allLinks.filter(link => link.href.startsWith("/private")).map(link => (
+                                            <Link
+                                                key={link.href}
+                                                href={link.href}
+                                                onClick={(e) => handleNavClick(e, link.href)}
+                                                className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                                            >
+                                                {link.name}
+                                            </Link>
+                                        ))}
+
                                         <hr className="my-1 border-gray-100" />
+
                                         <button
                                             onClick={handleLogout}
                                             className="block w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-red-50 font-medium"
@@ -181,17 +193,24 @@ export default function Navbar() {
                         </div>
                     ) : (
                         <div className="flex items-center gap-4">
-                            <Link href="/Login" className="text-sm text-white hover:text-emerald-400 lg:text-base">
+                            <Link
+                                href="/Login"
+                                className="text-sm text-white hover:text-emerald-400 lg:text-base"
+                            >
                                 Login
                             </Link>
-                            <Link href="/Register" className="rounded-full bg-emerald-400 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-500 lg:text-base">
+
+                            <Link
+                                href="/Register"
+                                className="rounded-full bg-emerald-400 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-500 lg:text-base"
+                            >
                                 Register
                             </Link>
                         </div>
                     )}
                 </div>
 
-                {/* Mobile Menu Toggle Button */}
+                {/* Mobile Menu Button */}
                 <button
                     onClick={() => setMenuOpen(!menuOpen)}
                     className="z-30 text-white lg:hidden"
@@ -209,21 +228,20 @@ export default function Navbar() {
                 </button>
             </div>
 
-            {/* Mobile Dropdown Menu */}
+            {/* Mobile Dropdown */}
             {menuOpen && (
                 <ul className="absolute top-full left-0 flex w-full flex-col gap-4 bg-slate-900/95 backdrop-blur-md px-6 py-6 text-white lg:hidden shadow-lg border-t border-slate-800">
+
                     {mobileHiddenLinks.map((link) => (
                         <li key={link.href}>
                             <Link
                                 href={link.href}
-                                onClick={(e) => {
-                                    handleNavClick(e, link.href);
-                                    setMenuOpen(false);
-                                }}
-                                className={`block ${pathname === link.href
-                                    ? "text-emerald-400 font-semibold"
-                                    : "text-white hover:text-emerald-400"
-                                    }`}
+                                onClick={(e) => handleNavClick(e, link.href)}
+                                className={`block ${
+                                    pathname === link.href
+                                        ? "text-emerald-400 font-semibold"
+                                        : "text-white hover:text-emerald-400"
+                                }`}
                             >
                                 {link.name}
                             </Link>
@@ -233,24 +251,7 @@ export default function Navbar() {
                     {user ? (
                         <>
                             <hr className="border-slate-800 my-2" />
-                            <li>
-                                <Link
-                                    href="/private/My-added-car"
-                                    onClick={() => setMenuOpen(false)}
-                                    className="block text-white hover:text-emerald-400"
-                                >
-                                    My Added Cars
-                                </Link>
-                                {user.role === "owner" && (
-    <Link
-        href="/private/Owner-Dashboard"
-        onClick={() => setDropdownOpen(false)}
-        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
-    >
-        Owner Dashboard
-    </Link>
-)}
-                            </li>
+
                             <li>
                                 <button
                                     onClick={handleLogout}
@@ -269,6 +270,7 @@ export default function Navbar() {
                             >
                                 Login
                             </Link>
+
                             <Link
                                 href="/Register"
                                 onClick={() => setMenuOpen(false)}
