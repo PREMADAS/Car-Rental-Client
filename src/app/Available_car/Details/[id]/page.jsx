@@ -98,12 +98,11 @@ export default function CarDetailsPage() {
 
     useEffect(() => {
         if (!id) return;
-
-        setLoading(true);
-        setError(null);
+        
+          const controller = new AbortController();
 
         // Standardized API path fallback check
-        fetch(`/api/cars/${id}`)
+        fetch(`http://localhost:5000/cars/${id}`)
             .then(async (res) => {
                 if (!res.ok) throw new Error(`Server status: ${res.status}`);
                 return res.json();
