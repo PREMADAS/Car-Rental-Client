@@ -45,62 +45,55 @@ export default function CarDetailsPage() {
         setShowModal(true);
     };
 
-    const handleConfirmBooking = async () => {
-        if (!startDate || !endDate) {
-            toast.error("Please select both Pick-up and Return dates");
-            return;
-        }
-        if (days <= 0) {
-            toast.error("Return date must be after Pick-up date");
-            return;
-        }
+   const handleConfirmBooking = async () => {
+    if (!startDate || !endDate) {
+        return toast.error("Please select rental dates");
+    }
 
+    if (days <= 0) {
+        return toast.error("Please select valid dates");
+    }
+
+    try {
         setSubmitting(true);
 
-        const bookingData = {
-            carId: car?._id || id,
-            carBrand: car?.brand || car?.name || `${car?.brand || ''} ${car?.model || ''}`.trim(),
-            carImage: car?.imageUrl || car?.image,
-            pricePerDay: car?.pricePerDay,
-            totalDays: days,
-            totalPrice: total,
-            startDate,
-            endDate,
-            userEmail: user?.email,
-            userName: user?.name || user?.displayName,
-            userPhoto: user?.photoURL || user?.image,
-            driverNeeded,
-            specialNote,
-            status: "Pending"
-        };
-
-        try {
-            const res = await fetch(`http://localhost:5000/bookings`, {
+        const res = await fetch(
+            "http://localhost:5000/create-checkout-session",
+            {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json"
+                },
                 credentials: "include",
-                body: JSON.stringify(bookingData),
-            });
-            const data = await res.json();
-
-            if (data.insertedId || data.acknowledged) {
-                toast.success("Booking successful!");
-                setShowModal(false);
-                setDriverNeeded(false);
-                setStartDate("");
-                setEndDate("");
-                setSpecialNote("");
-                router.push("/private/My-bookings");
-            } else {
-                toast.error(data.message || "Booking failed. Try again.");
+                body: JSON.stringify({
+                    carId: car?._id || id,
+                    startDate,
+                    endDate,
+                    driverNeeded,
+                    specialNote
+                })
             }
-        } catch (err) {
-            console.error(err);
-            toast.error("Something went wrong");
-        } finally {
-            setSubmitting(false);
+        );
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            throw new Error(data.message || "Checkout failed");
         }
-    };
+
+        if (!data.url) {
+            throw new Error("Stripe checkout URL not found");
+        }
+
+        // Redirect to Stripe Checkout
+        window.location.href = data.url;
+
+    } catch (error) {
+        console.error("Payment Error:", error);
+        toast.error(error.message || "Something went wrong");
+        setSubmitting(false);
+    }
+};
 
     useEffect(() => {
         if (!id) return;

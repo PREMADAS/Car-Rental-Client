@@ -40,7 +40,7 @@ export default function Navbar() {
 
     if (role === "user") {
         dashboardLinks.push({
-            name: "My Bookings",
+            name: "User-Dashboard",
             href: "/private/User-Dashboard",
         });
     }
