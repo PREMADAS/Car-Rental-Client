@@ -58,7 +58,7 @@ export default function CarDetailsPage() {
         setSubmitting(true);
 
         const res = await fetch(
-            "http://localhost:5000/create-checkout-session",
+           `${process.env.NEXT_PUBLIC_API_URL}/create-checkout-session`,
             {
                 method: "POST",
                 headers: {
@@ -98,10 +98,9 @@ export default function CarDetailsPage() {
     useEffect(() => {
         if (!id) return;
 
-        setLoading(true);
-        setError(null);
+       
 
-        fetch(`http://localhost:5000/explore/${id}`)
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/explore/${id}`)
             .then(async (res) => {
                 if (!res.ok) {
                     throw new Error(`Server returned ${res.status}`);

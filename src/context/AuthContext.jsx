@@ -11,7 +11,7 @@ export default function AuthProvider({ children }) {
     // Current user fetch logic wrapped in useCallback for reusability
     const getCurrentUser = useCallback(async () => {
         try {
-            const res = await fetch("http://localhost:5000/me", {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/me`, {
                 method: "GET",
                 credentials: "include",
                  cache: "no-store",
@@ -42,7 +42,7 @@ export default function AuthProvider({ children }) {
     setLoading(true);
 
     try {
-        const res = await fetch("http://localhost:5000/login", {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/login`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             credentials: "include",
@@ -68,7 +68,7 @@ export default function AuthProvider({ children }) {
     const register = async (userData) => {
         setLoading(true);
         try {
-            const res = await fetch(`http://localhost:5000/register`, {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/register`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(userData),
@@ -87,7 +87,7 @@ export default function AuthProvider({ children }) {
     setLoading(true);
 
     try {
-        const res = await fetch("http://localhost:5000/google-login", {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/google-login`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             credentials: "include",
@@ -112,7 +112,7 @@ export default function AuthProvider({ children }) {
     const logout = async () => {
         setLoading(true);
         try {
-            const res = await fetch(`http://localhost:5000/logout`, {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/logout`, {
                 method: "POST",
                 credentials: "include",
             });

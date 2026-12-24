@@ -46,7 +46,7 @@ export default function UserDashboard() {
                 setError(null);
 
                 const res = await fetch(
-                    `http://localhost:5000/bookings?email=${encodeURIComponent(user.email)}`,
+                   `${process.env.NEXT_PUBLIC_API_URL}/bookings?email=${encodeURIComponent(user.email)}`,
                     {
                         credentials: "include",
                     }
@@ -136,7 +136,7 @@ export default function UserDashboard() {
                             </h3>
 
                             <p className="text-[#5B7290] mt-2">
-                                You haven't booked any cars yet.
+                                You havent booked any cars yet.
                             </p>
 
                             <button

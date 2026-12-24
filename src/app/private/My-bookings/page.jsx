@@ -20,10 +20,10 @@ export default function MyBookingsPage() {
             return;
         }
 
-        setLoading(true);
-        setError(null);
+       
+       
 
-        fetch(`http://localhost:5000/bookings?email=${user.email}`, {
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/bookings?email=${user.email}`, {
             credentials: "include",
         })
             .then(async (res) => {

@@ -46,14 +46,14 @@ export default function OwnerDashboard() {
 
                 const [carRes, bookingRes] = await Promise.all([
                     fetch(
-    `http://localhost:5000/my-added-cars?email=${encodeURIComponent(user.email)}`,
+    `${process.env.NEXT_PUBLIC_API_URL}/my-added-cars?email=${encodeURIComponent(user.email)}`,
     {
         credentials: "include",
         cache: "no-store"
     }),
 
                     // Owner booking API will be added in backend.
-                    fetch("/api/owner/bookings", {
+                    fetch(`${process.env.NEXT_PUBLIC_API_URL}/owner/bookings`, {
                         credentials: "include",
                     }),
                 ]);
@@ -214,7 +214,7 @@ export default function OwnerDashboard() {
                                     <CarFront className="mx-auto text-slate-300 mb-3" size={45} />
 
                                     <p className="text-slate-500">
-                                        You haven't added any cars yet.
+                                        You havent added any cars yet.
                                     </p>
 
                                     <button

@@ -35,10 +35,10 @@ export default function ExploreCarPage() {
         if (searchText) params.append("search", searchText);
         if (typeParam) params.append("type", typeParam);
         if (availabilityFilter !== "all") params.append("available", availabilityFilter === "available");
-        setLoading(true);
+        
 
 
-        fetch(`http://localhost:5000/explore?${params.toString()}`)
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/explore?${params.toString()}`)
             .then(res => res.json())
             .then(data => {
                 setCars(data);

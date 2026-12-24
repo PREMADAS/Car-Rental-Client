@@ -8,7 +8,7 @@ const AvailableCarPage = () => {
     const [loading, setLoading] = useState(true);
 
    useEffect(() => {
-    fetch("http://localhost:5000/cars")
+   fetch(`${process.env.NEXT_PUBLIC_API_URL}/cars`)
         .then(res => res.json())
         .then(data => {
             console.log("Cars Data:", data);

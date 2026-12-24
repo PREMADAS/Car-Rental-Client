@@ -59,7 +59,7 @@ export default function CarDetailsPage() {
         setSubmitting(true);
 
         const res = await fetch(
-            "http://localhost:5000/create-checkout-session",
+    `${process.env.NEXT_PUBLIC_API_URL}/create-checkout-session`,
             {
                 method: "POST",
                 headers: {
@@ -102,7 +102,7 @@ export default function CarDetailsPage() {
           const controller = new AbortController();
 
         // Standardized API path fallback check
-        fetch(`http://localhost:5000/cars/${id}`)
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/cars/${id}`)
             .then(async (res) => {
                 if (!res.ok) throw new Error(`Server status: ${res.status}`);
                 return res.json();
