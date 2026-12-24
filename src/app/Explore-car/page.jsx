@@ -28,27 +28,54 @@ export default function ExploreCarPage() {
     const [searchText, setSearchText] = useState("");
     const [selectedTypes, setSelectedTypes] = useState([]);
     const [availabilityFilter, setAvailabilityFilter] = useState("all");
-    useEffect(() => {
-        const typeParam = selectedTypes.length > 0 ? selectedTypes.join(",") : "";
+    
+useEffect(() => {
+    const fetchCars = async () => {
+        try {
+            const typeParam = selectedTypes.length > 0
+                ? selectedTypes.join(",")
+                : "";
 
-        const params = new URLSearchParams();
-        if (searchText) params.append("search", searchText);
-        if (typeParam) params.append("type", typeParam);
-        if (availabilityFilter !== "all") params.append("available", availabilityFilter === "available");
-        
+            const params = new URLSearchParams();
 
+            if (searchText) params.append("search", searchText);
+            if (typeParam) params.append("type", typeParam);
 
-        fetch(`${process.env.NEXT_PUBLIC_API_URL}/explore?${params.toString()}`)
-            .then(res => res.json())
-            .then(data => {
-                setCars(data);
-                setLoading(false);
-            })
-            .catch(error => {
-                console.error("Error fetching cars:", error);
-                setLoading(false);
-            });
-    }, [searchText, selectedTypes, availabilityFilter]);
+            if (availabilityFilter !== "all") {
+                params.append(
+                    "available",
+                    availabilityFilter === "available"
+                );
+            }
+
+            const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
+            if (!API_URL) {
+                throw new Error("API URL is not configured");
+            }
+
+            const res = await fetch(
+                `${API_URL}/explore?${params.toString()}`
+            );
+
+            if (!res.ok) {
+                throw new Error(`Server returned ${res.status}`);
+            }
+
+            const data = await res.json();
+
+            setCars(Array.isArray(data) ? data : []);
+        } catch (error) {
+            console.error("Error fetching cars:", error);
+            setCars([]);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    fetchCars();
+}, [searchText, selectedTypes, availabilityFilter]);
+
     return (
         <div style={{ background: COLORS.bg, minHeight: "100vh", fontFamily: "'Inter', sans-serif", paddingTop: 80 }}>
             <style>{FONTS_IMPORT}</style>
