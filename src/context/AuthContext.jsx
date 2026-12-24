@@ -11,7 +11,7 @@ export default function AuthProvider({ children }) {
     // Current user fetch logic wrapped in useCallback for reusability
     const getCurrentUser = useCallback(async () => {
         try {
-            const res = await fetch("http://localhost:5000/me", {
+            const res = await fetch(`${API_URL}/me`, {
                 method: "GET",
                 credentials: "include",
                  cache: "no-store",
