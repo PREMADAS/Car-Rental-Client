@@ -1,74 +1,172 @@
-# 🚗 DriveFleet — Car Rental Platform
+# 🚗 Car Rental Platform
 
-DriveFleet is a full-stack car rental platform where users can explore available cars, view detailed car information, book vehicles, manage their bookings, and maintain their own listings — all through a clean, responsive, and modern interface.
+A modern, full-stack car rental platform that makes renting and managing cars simple, convenient, and secure. Users can explore available vehicles, book their preferred cars, and complete payments online. Car owners can manage their listed vehicles and monitor customer bookings through a dedicated dashboard.
 
-**🔗 Live Site:** [https://car-rental-platform-client.vercel.app](https://car-rental-platform-client.vercel.app/)
+## 🌐 Live Links
 
-**🔗 Server Repository:** [https://github.com/PREMADAS/car-rental-server](https://github.com/PREMADAS/car-rental-server)
+- Frontend: https://car-rental-platform-client.vercel.app/
+- Backend API: https://car-rental-server-phi-rosy.vercel.app/
 
----
+## 📌 Project Overview
 
-## ✨ Features
+The Car Rental Platform is a full-stack web application designed to connect customers with car owners. It provides a user-friendly interface for browsing cars, making reservations, and managing bookings.
 
-- 🔐 **Secure Authentication** — Email/password login with hashed passwords (bcrypt) and Google Sign-In, protected with JWT stored in HTTPOnly cookies.
-- 🚙 **Browse & Explore Cars** — View available cars on the homepage and explore the full car collection with search-by-name and filter-by-type functionality.
-- 📅 **Booking System** — Logged-in users can book any car with driver preference and special notes, with real-time booking count tracking (`$inc`) for each vehicle.
-- 🛠️ **Manage Your Own Listings** — Add, update, and delete your own car listings with full CRUD support, protected so only the owner can edit or remove their cars.
-- 📊 **My Bookings Dashboard** — Track all your bookings in one place, including car details, total price, and booking date.
-- 📱 **Fully Responsive Design** — Optimized layouts for mobile, tablet, and desktop devices with a clean, recruiter-friendly UI.
-- ⚡ **Smooth Route Handling** — Reloading any route (public or private) works seamlessly without errors or unwanted redirects for logged-in users.
+The platform also offers role-based dashboards, allowing car owners to manage their vehicles and bookings while administrators can oversee platform activities.
 
----
+The main goal of this project is to provide a smooth and reliable car rental experience through a centralized online platform.
 
-## 🛠️ Tech Stack
+## 👥 User Roles
 
-**Client:**
-- Next.js (App Router)
-- React
+The platform supports three primary roles:
+
+### 1. User (Customer)
+- Register and log in securely.
+- Browse all available rental cars.
+- Explore car details and pricing.
+- Book cars by selecting rental dates.
+- Choose whether a driver is required.
+- Add special booking instructions.
+- Complete online payments.
+- View and manage their bookings.
+
+### 2. Owner
+- Access a dedicated Owner Dashboard.
+- View an overview of their listed cars and bookings.
+- Add new cars to the platform.
+- View all their listed vehicles.
+- Update existing car information.
+- Manage customer bookings.
+- Monitor booking and rental activities.
+
+### 3. Admin
+- Access the administrative section.
+- Manage and monitor platform activities.
+- Oversee users, owners, cars, and bookings.
+
+## ✨ Key Features
+
+- **Authentication System:** Secure email and password authentication with Google login.
+- **Role-Based Access Control:** Separate access and dashboards for Users, Owners, and Admins.
+- **Car Exploration:** Browse and explore available rental vehicles.
+- **Car Details:** View detailed information, specifications, seating capacity, and rental prices.
+- **Booking System:** Book cars with preferred start and end dates.
+- **Driver Selection:** Choose whether a driver is needed.
+- **Online Payment:** Secure payment integration using Stripe Checkout.
+- **User Dashboard:** View personal booking information.
+- **Owner Dashboard:** Manage vehicles and monitor booking activities.
+- **Car Management:** Add, update, and manage listed vehicles.
+- **Responsive Design:** User-friendly interface across different screen sizes.
+- **Protected Routes:** Restrict access to authorized users based on their roles.
+
+## 🛠️ Technologies Used
+
+### Frontend
+- Next.js
+- React.js
+- JavaScript
 - Tailwind CSS
-- Lucide React (icons)
-- React Toastify (toast notifications)
+- HTML5
+- CSS3
 
-**Server:**
-- Node.js & Express.js
+### Backend
+- Node.js
+- Express.js
 - MongoDB
-- JWT (jsonwebtoken) with HTTPOnly cookies
-- bcrypt (password hashing)
-- Google Auth Library (Google Login)
+- REST API
 
----
+### Authentication & Payment
+- JSON Web Token (JWT)
+- bcrypt
+- Google OAuth
+- Stripe Checkout
 
-## ⚙️ Getting Started (Local Setup)
+### Deployment
+- Vercel
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/PREMADAS/Car-Rental-Client.git
-   cd Car-Rental-Client
-   ```
+## 🔐 Admin Login
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+Use the following credentials to access the Admin Dashboard:
 
-3. Create a `.env.local` file in the root directory and add your environment variables:
-   ```bash
-   NEXT_PUBLIC_API_URL=http://localhost:5000
-   NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_google_client_id
-   ```
+- Admin Email: [emi123@gmail.com]
+- Password: [Emi1234]
 
-4. Run the development server:
-   ```bash
-   npm run dev
-   ```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+## Owner Login
+- Owner Email: [shreya98@gmail.com]
+- Password: [Shreya1234]
 
-> ⚠️ Make sure the [server](https://github.com/PREMADAS/car-rental-server) is running as well — the client depends on it for all data and authentication.
+## 🎨 Design Decision
 
----
+**Decision: Role-Based Dashboard Architecture**
 
-## 📌 Notes
+I chose to implement separate dashboards for Users and Owners instead of providing a single dashboard for everyone.
 
-- All sensitive credentials (MongoDB URI, JWT secret, Google Client ID/Secret) are secured using environment variables and are **not** committed to this repository.
-- This project was built as part of Assignment Category CAT_05 — DriveFleet Car Rental Platform.
+**Reason:**
+
+Different users have different responsibilities on a car rental platform. Customers mainly need to manage their bookings, while car owners need tools to manage vehicles and monitor reservations.
+
+Separating dashboards makes the application easier to navigate, improves the user experience, and ensures that users only access the features relevant to their roles.
+
+Additionally, protected routes and backend role verification help maintain secure access to role-specific functionalities.
+
+## ⚙️ Installation & Setup
+
+Follow these steps to run the project locally.
+
+### 1. Clone the Repository
+
+```bash
+git clone [Your GitHub Repository URL]
+```
+
+### 2. Frontend Setup
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Create a `.env.local` file in the frontend root directory:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000
+```
+
+### 3. Backend Setup
+
+```bash
+cd server
+npm install
+```
+
+Create a `.env` file in the backend root directory:
+
+```env
+PORT=5000
+DB_USER=your_mongodb_username
+DB_PASS=your_mongodb_password
+JWT_SECRET=your_jwt_secret
+STRIPE_SECRET_KEY=your_stripe_secret_key
+GOOGLE_CLIENT_ID=your_google_client_id
+```
+
+Start the backend server:
+
+```bash
+npm start
+```
+
+## 🚀 Future Improvements
+
+- Real-time booking notifications.
+- Advanced car search and filtering.
+- Booking cancellation and refund management.
+- Customer reviews and ratings.
+- Enhanced analytics for owners and administrators.
+
+## 👩‍💻 Developer
+
+Developed as a full-stack web development project using the MERN ecosystem with Next.js.
+
+**Thank you for visiting this project!**
